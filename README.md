@@ -1,59 +1,52 @@
-# Exchange
+## 1. 概要
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+## 1. 概要
 
-## Development server
+このアプリは、左側の「From（変換元）」通貨と右側の「To（変換先）」通貨を選択し、金額を入力すると、現在の為替レートに基づいて自動で変換結果を表示します。通貨コード（例：USD, EUR）と通貨名が選択肢に表示されます。
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## 2. 画面の主要要素
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- From（左側）
+  - 通貨選択ドロップダウン（デフォルトは USD）
+  - 金額入力（Amount）
+- Swap ボタン（⇄）
+  - From と To を入れ替えます（入力金額はそのまま）
+- To（右側）
+  - 通貨選択ドロップダウン
+  - 変換結果（読み取り専用）
+- レート情報（フォーム下部）
+  - 現在適用されている為替レート（1 From = X To）
+  - 変換後の合計金額
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 3. 基本操作（ステップバイステップ）
 
-```bash
-ng generate component component-name
-```
+1. ブラウザでアプリを開く（通常は `http://localhost:4200`）。
+2. 左側（From）のドロップダウンから「変換元」の通貨を選択します（例：USD）。
+3. 左側の金額入力欄に変換したい数値を入力します（例：100）。
+4. 右側（To）のドロップダウンから「変換先」の通貨を選択します（例：EUR）。
+5. 入力や選択を行うと自動でレートが取得され、右側の Converted 欄に計算結果が表示されます。
+6. 通貨を逆にしたい場合は、中央の ⇄ ボタンを押すと From と To が入れ替わり、再計算されます。
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+注意：
 
-```bash
-ng generate --help
-```
+- 金額は数値のみを入力してください（小数点は許可）。
+- 入力を変えるたびに自動で再計算されます（保存ボタン等は不要）。
 
-## Building
+---
 
-To build the project run:
+## 4. 表示フォーマット
 
-```bash
-ng build
-```
+- 変換結果は小数点以下 2 桁（例：1,234.56）の形式で表示されます（アプリのロケール設定に依存）。
+- レートは通常 4 桁程度で表示されます（例：Rate: 0.9013）。
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 5. 具体例
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- 例：100 USD → EUR
+  1. From = USD、Amount = 100、To = EUR を選択
+  2. 下部に Rate (例: 0.9013) が表示され、Converted 欄に `90.13 EUR` のように表示されます。

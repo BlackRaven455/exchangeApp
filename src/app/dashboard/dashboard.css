@@ -1,0 +1,21 @@
+.dashboard_container {
+  display: flex;
+  flex-direction: row;
+  padding: 10px;
+  margin: 10px;
+}
+
+.currency_container {
+  display: flex;
+  flex-direction: column;
+}
+
+.currency_container select {
+  width: 400px;
+  height: 20px;
+}
+
+.currency_container input {
+  margin: 10px 0;
+  width: 200px;
+}

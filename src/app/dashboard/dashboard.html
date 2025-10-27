@@ -1,0 +1,42 @@
+<div class="dashboard_container">
+  <div class="currency_container">
+    <label>
+      From:
+      <select (ngModelChange)="onFromChange($event)" [(ngModel)]="from">
+        <option *ngFor="let c of supportCode$ | async; trackBy: trackByCode" [value]="c.code">
+          {{ c.code }} — {{ c.fullName }}
+        </option>
+      </select>
+    </label>
+
+    <label>
+      Amount:
+      <input (ngModelChange)="onAmountChange($event)" [(ngModel)]="amount" id="from" name="from" type="number"/>
+    </label>
+  </div>
+
+  <div class="swap_btn">
+    <button (click)="swap()" type="button">⇄</button>
+  </div>
+
+  <div class="currency_container">
+    <label>
+      To:
+      <select (ngModelChange)="onToChange($event)" [(ngModel)]="to">
+        <option *ngFor="let c of supportCode$ | async; trackBy: trackByCode" [value]="c.code">
+          {{ c.code }} — {{ c.fullName }}
+        </option>
+      </select>
+    </label>
+
+    <label>
+      Converted:
+      <input [value]="(converted$ | async)?.converted | number:'1.2-2'" id="to" name="to" readonly type="text"/>
+    </label>
+  </div>
+</div>
+
+
+<div *ngIf="(converted$ | async) as res" class="result">
+  Rate: {{ res.rate | number:'1.4-4' }} — Converted: {{ res.converted | number:'1.2-2' }} {{ to }}
+</div>
